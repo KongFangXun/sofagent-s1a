@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "level": "dev-pass",
+    "source": "stub",
+    "note": "RP-17 M3 dev 占位角色配置（D7 / V-3）：endpoint 与三角色模型名均为 stub 桩值；权重型号与硬件基线为站点注入变量，本件不预写未取证读数。启用前置：E8 通过（site-pass）+ D7 配置在位；dev 以 mock/stub 标 dev-pass，不冒充 site-pass。",
+    "e8_precondition": "E8 site-pass 前不得在生产启用；dev 夹具以 mock/stub endpoint 复跑记 dev-pass。站点注入时替换本件并实测登记 hardware_baseline。"
+  },
+  "endpoint_url": "http://127.0.0.1:18000/v1",
+  "models": {
+    "judge": "stub-0.8b-local",
+    "rewrite": "stub-3b-local",
+    "highfid": "stub-35b-local"
+  },
+  "role_map": {
+    "judge": "0.8B",
+    "rewrite": "3B",
+    "highfid": "35B"
+  },
+  "disabled_tenants": [],
+  "timeout_ms": 2000,
+  "hardware_baseline": null
+}

@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "RP-17 M1 三问判据夹具；score 为 0–1 风险序数，不进权重" },
+  "criterion_id": "gate.score",
+  "criterion_version": "1",
+  "primitive": "score",
+  "question": "Q3: 剥离后剩余文本的风险分（0–1，低于企业阈值才放行）",
+  "match": ["风险", "阈值"],
+  "candidates": ["risk"],
+  "threshold_ref": "gate.thresholds"
+}

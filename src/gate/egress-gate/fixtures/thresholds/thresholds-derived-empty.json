@@ -1,0 +1,9 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "fail-closed 夹具：lifecycle=reviewed 但本租户无已复核未退役行（FC-2/FC-4）" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "signoff": null,
+  "lifecycle": "reviewed",
+  "entries": []
+}

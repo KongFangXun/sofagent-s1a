@@ -1,0 +1,17 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "RP-17 M1 dev 阈值表夹具；max_score=0.6 为 synthetic 占位，非站点校准值" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "signoff": null,
+  "lifecycle": "reviewed",
+  "entries": [
+    {
+      "tenant_id": "synthetic-tenant",
+      "version": 1,
+      "reviewed_at": "2026-01-01T00:00:00.000Z",
+      "retired_at": null,
+      "max_score": 0.6
+    }
+  ]
+}

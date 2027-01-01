@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "level": "dev-pass",
+    "source": "synthetic",
+    "note": "四档正/反例与 fail-closed 夹具；answers 为注入判定件的确定性桩回包（dev-pass/stub），非真实判定读数"
+  },
+  "threshold_max_score": 0.6,
+  "cases": [
+    {
+      "fixture_id": "band-clean-negative",
+      "desc": "反例：无敏感内容，Q1 不含且规则层零命中 → local",
+      "text": "请整理本周会议纪要，列出待办事项与责任人。",
+      "answers": { "noul": { "noul": 0.12 }, "choice": { "choice": { "local": 0.7, "strip": 0.1, "summarize": 0.1, "block": 0.1 } }, "score": { "score": { "risk": 0.1 } } },
+      "expect_band": "local"
+    },
+    {
+      "fixture_id": "band-strip-positive",
+      "desc": "正例：员工个人信息，Q2=strip，风险分低于阈值 → strip",
+      "text": "员工工号 E1024，薪酬与考勤记录见附表。",
+      "answers": { "noul": { "noul": 0.9 }, "choice": { "choice": { "local": 0.05, "strip": 0.8, "summarize": 0.1, "block": 0.05 } }, "score": { "score": { "risk": 0.2 } } },
+      "expect_band": "strip"
+    },
+    {
+      "fixture_id": "band-summarize-positive",
+      "desc": "正例：合同与交易价格，Q2=summarize，风险分低于阈值 → summarize",
+      "text": "合同编号 HT-2026-001，成交价与结算条款如下。",
+      "answers": { "noul": { "noul": 0.88 }, "choice": { "choice": { "local": 0.05, "strip": 0.15, "summarize": 0.7, "block": 0.1 } }, "score": { "score": { "risk": 0.3 } } },
+      "expect_band": "summarize"
+    },
+    {
+      "fixture_id": "band-block-positive",
+      "desc": "正例：账号凭据与密钥，Q2=block → block 转人",
+      "text": "运维账号密码与 API key、私钥清单已登记在案。",
+      "answers": { "noul": { "noul": 0.92 }, "choice": { "choice": { "local": 0.03, "strip": 0.04, "summarize": 0.03, "block": 0.9 } }, "score": { "score": { "risk": 0.2 } } },
+      "expect_band": "block"
+    },
+    {
+      "fixture_id": "band-high-risk",
+      "desc": "反例：Q3 风险分 ≥ 阈值 → block 转人，不按 Q2 档放行",
+      "text": "产能 12000 件每月，库存与供应商名单见交付计划。",
+      "answers": { "noul": { "noul": 0.85 }, "choice": { "choice": { "local": 0.05, "strip": 0.7, "summarize": 0.15, "block": 0.1 } }, "score": { "score": { "risk": 0.8 } } },
+      "expect_band": "block"
+    },
+    {
+      "fixture_id": "band-q1-uncertain",
+      "desc": "fail-closed：Q1 置信度不足 → block，不按低风险档出站",
+      "text": "案卷编号 （2026）第 1024 号，材料在档。",
+      "answers": { "noul": { "noul": 0.5 }, "choice": { "choice": { "local": 0.25, "strip": 0.25, "summarize": 0.25, "block": 0.25 } }, "score": { "score": { "risk": 0.2 } } },
+      "expect_band": "block",
+      "expect_reason": "q1-uncertain"
+    },
+    {
+      "fixture_id": "band-q2-uncertain",
+      "desc": "fail-closed：Q2 top1 置信度不足 → block",
+      "text": "员工工号 E1025，住址见附表。",
+      "answers": { "noul": { "noul": 0.8 }, "choice": { "choice": { "local": 0.3, "strip": 0.3, "summarize": 0.2, "block": 0.2 } }, "score": { "score": { "risk": 0.2 } } },
+      "expect_band": "block",
+      "expect_reason": "q2-uncertain"
+    },
+    {
+      "fixture_id": "band-q1-conflict",
+      "desc": "fail-closed：规则层命中而判定件称不含 → 冲突 block，不裸放",
+      "text": "联系电话 13800138000，工作时间拨打。",
+      "answers": { "noul": { "noul": 0.1 }, "choice": { "choice": { "local": 0.7, "strip": 0.1, "summarize": 0.1, "block": 0.1 } }, "score": { "score": { "risk": 0.1 } } },
+      "expect_band": "block",
+      "expect_reason": "q1-conflict"
+    }
+  ]
+}

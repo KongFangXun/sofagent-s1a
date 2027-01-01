@@ -1,0 +1,10 @@
+# sofagent cordis-plugin-sofagent-s1a bundle patch v1.0.0——注册为 DSH profile layer
+- insert:
+    - id: sofagent-s1a
+      name: 'cordis-plugin-sofagent-s1a'
+      inject: []
+      config:
+        # 环境前置说明（不改五 seam 名称与 inject）：task_id 优先取事件字段，缺省兜底 S1A_GATE_TASK_ID，仍缺按 fail-open 降级放行（TASK_ID_MISSING 非已审通过）；
+        # 插件脱离仓内三层目录安装时须设 S1A_GATE_REPO_ROOT 指向含 bin/s1a.js 的仓根。
+        seam: "tools/pre-execute + fs/write-intent + agent/turn-stopping + fs/edit-intent + agent/session-start"    # 语义：五 seam 转发仓内 s1a gate：前置拦截 / 写面意图 / 收尾续跑 / 编辑意图 / 会话开始；不可达/超时/异常 fail-open 放行并记「未审」日志
+        description: "s1a 门控五 seam 转发（seam: tools/pre-execute + fs/write-intent + agent/turn-stopping + fs/edit-intent + agent/session-start）——桥接 bin/s1a.js gate run，超时与不可达 fail-open 放行"

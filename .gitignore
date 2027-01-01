@@ -1,0 +1,17 @@
+node_modules/
+.s1a/
+# seal 运行态临时账本（测试 / 探针残留，不入库；真链账本随生产目录挂载）
+.seal/
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+npm-debug.log*
+
+.fdeing/
+
+# 本机会话记忆（不入仓）
+.workbuddy/
+
+dist/

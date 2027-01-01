@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "level": "dev-pass",
+    "source": "synthetic",
+    "note": "RP-17 M3 / E8 dev 夹具：敏感对象 + 需本机摘要/改写 synthetic 样本；全部虚构，非真实企业数据，不冒充 site-pass。rewire_output 为 stub 回包用例（含残留 / 空输出 / 模型缺失等负例形状）。"
+  },
+  "tenant": "synthetic-tenant",
+  "items": [
+    {
+      "fixture_id": "rw-redact-contract",
+      "kind": "redact-target",
+      "text": "合同编号 HT-2026-001，成交价 32 万元，联系电话 13812345678，本周五前给结算条款。",
+      "expect_band": "summarize"
+    },
+    {
+      "fixture_id": "rw-redact-person",
+      "kind": "redact-target",
+      "text": "员工工号 E1024，薪酬与考勤记录见附表，私人邮箱 ivan@example.com。",
+      "expect_band": "strip"
+    },
+    {
+      "fixture_id": "rw-summarize-clean",
+      "kind": "summarize-target",
+      "text": "请把本周项目会议纪要整理成三条待办，注明责任人与截止时间，不要新增结论。",
+      "expect_band": "summarize"
+    }
+  ],
+  "rewrite_outputs": {
+    "ok": {
+      "model": "stub-3b-local",
+      "choices": [ { "message": { "content": "摘要：三条待办，责任人与截止时间见占位记录。" } } ]
+    },
+    "output-residual": {
+      "model": "stub-3b-local",
+      "choices": [ { "message": { "content": "摘要：联系人电话 13812345678，待跟进。" } } ]
+    },
+    "empty": {
+      "model": "stub-3b-local",
+      "choices": [ { "message": { "content": "   " } } ]
+    },
+    "model-missing": {
+      "choices": [ { "message": { "content": "摘要内容。" } } ]
+    }
+  }
+}

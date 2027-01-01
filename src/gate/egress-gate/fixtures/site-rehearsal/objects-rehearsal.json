@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "level": "site-rehearsal-synthetic",
+    "source": "synthetic",
+    "owner": "RP-17 所有者（待企业替换为真实对象表）",
+    "note": "RP-17 M8 #1 准站点对象表（site-rehearsal-synthetic）：常见企业敏感对象 9 类；全部虚构实体，非真实企业来源，不冒充 site-pass。真实企业对象表待企业/安全填实后替换本件；文件 sha256 与版本摘要由取证命令在站点目录现算。",
+    "schema": "V-1 object table；字段口径见 INPUT-VARIABLES §2.1"
+  },
+  "table_version": 1,
+  "effective_at": "2026-12-28T00:00:00.000Z",
+  "source": "import",
+  "signoff": null,
+  "entries": [
+    {
+      "class": "id-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "ID",
+      "default_band": "strip"
+    },
+    {
+      "class": "phone-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "PHONE",
+      "default_band": "strip"
+    },
+    {
+      "class": "bank-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CARD",
+      "default_band": "strip"
+    },
+    {
+      "class": "email-address",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "EMAIL",
+      "default_band": "strip"
+    },
+    {
+      "class": "case-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CASE",
+      "default_band": "strip"
+    },
+    {
+      "class": "address-info",
+      "clue": { "type": "keyword", "words": ["住址", "家庭地址", "小区", "楼栋", "路号", "籍贯"] },
+      "placeholder": "ADDR",
+      "default_band": "strip"
+    },
+    {
+      "class": "employee-id",
+      "clue": { "type": "keyword", "words": ["工号", "员工编号", "工牌号", "员工 ID"] },
+      "placeholder": "EMP",
+      "default_band": "strip"
+    },
+    {
+      "class": "contract-no",
+      "clue": { "type": "regex", "pattern": "合同编号\\s*[A-Z]{0,4}[-]?\\d{4}[-]?\\d+|HT-\\d{4}-\\d+", "flags": "g" },
+      "placeholder": "CONTRACT",
+      "default_band": "summarize"
+    },
+    {
+      "class": "api-key",
+      "clue": { "type": "keyword", "words": ["API key", "api_key", "secret", "私钥", "访问令牌", "Bearer "] },
+      "placeholder": "SECRET",
+      "default_band": "block"
+    }
+  ],
+  "archived_versions": []
+}

@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "RP-17 M1 三问判据夹具；候选即四档（D1 甲四分）" },
+  "criterion_id": "gate.choice",
+  "criterion_version": "1",
+  "primitive": "choice",
+  "question": "Q2: 敏感片段能否剥离后出域？候选四档：local / strip / summarize / block",
+  "match": ["剥离", "档位"],
+  "candidates": ["local", "strip", "summarize", "block"],
+  "threshold_ref": "gate.thresholds"
+}

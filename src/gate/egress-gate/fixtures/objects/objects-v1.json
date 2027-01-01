@@ -1,0 +1,70 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "RP-17 M1 dev 基线对象表（台账 §3.3.1 默认模板；虚构实体，非真实企业来源，不冒充 site-pass）；五类 builtin 各按 placeholder 精确回填，不兜底首条" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "signoff": null,
+  "entries": [
+    {
+      "class": "id-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "ID",
+      "default_band": "strip"
+    },
+    {
+      "class": "phone-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "PHONE",
+      "default_band": "strip"
+    },
+    {
+      "class": "bank-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CARD",
+      "default_band": "strip"
+    },
+    {
+      "class": "email-address",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "EMAIL",
+      "default_band": "strip"
+    },
+    {
+      "class": "case-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CASE",
+      "default_band": "strip"
+    },
+    {
+      "class": "person-info",
+      "clue": { "type": "keyword", "words": ["工号", "薪酬", "考勤", "住址", "入职日期"] },
+      "placeholder": "PII",
+      "default_band": "strip"
+    },
+    {
+      "class": "contract-price",
+      "clue": { "type": "keyword", "words": ["合同编号", "报价", "折扣", "成交价", "结算条款"] },
+      "placeholder": "CONTRACT",
+      "default_band": "summarize"
+    },
+    {
+      "class": "credentials",
+      "clue": { "type": "keyword", "words": ["密码", "token", "API key", "私钥", "Cookie"] },
+      "placeholder": "SECRET",
+      "default_band": "block"
+    },
+    {
+      "class": "supply-chain",
+      "clue": { "type": "keyword", "words": ["产能", "库存", "BOM", "供应商名单", "交付计划"] },
+      "placeholder": "SUPPLY",
+      "default_band": "summarize"
+    },
+    {
+      "class": "litigation",
+      "clue": { "type": "keyword", "words": ["案卷", "调查记录", "监管问询", "处罚决定"] },
+      "placeholder": "LEGAL",
+      "default_band": "block"
+    }
+  ],
+  "archived_versions": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "cordis-plugin-sofagent-s1a",
+  "version": "1.0.0",
+  "description": "s1a 门控五 seam 转发（seam: tools/pre-execute + fs/write-intent + agent/turn-stopping + fs/edit-intent + agent/session-start）——桥接 bin/s1a.js gate run，超时与不可达 fail-open 放行",
+  "main": "dist/index.js",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "files": ["dist", "src", "cordis.patch.yml", "SKILL.md", "README.md"],
+  "scripts": { "build": "node scripts/build.mjs" },
+  "sofagent": {
+    "type": "dsh-plugin",
+    "family": "cordis",
+    "seam": "tools/pre-execute + fs/write-intent + agent/turn-stopping + fs/edit-intent + agent/session-start",
+    "seamSemantics": "五 seam 转发仓内 s1a gate：前置拦截 / 写面意图 / 收尾续跑 / 编辑意图 / 会话开始；判定源不可达/超时/异常 fail-open 放行并记「未审」日志",
+    "seamHandlers": ["tools/pre-execute", "fs/write-intent", "agent/turn-stopping", "fs/edit-intent", "agent/session-start"]
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "dependencies": {},
+  "devDependencies": {}
+}

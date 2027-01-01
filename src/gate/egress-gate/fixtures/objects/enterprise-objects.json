@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "level": "dev-pass",
+    "source": "synthetic",
+    "note": "RP-17 M1 企业敏感对象 synthetic 夹具：基线 5 类 + E2 追加 3 类；虚构实体，非真实企业来源，不冒充 site-pass"
+  },
+  "tenant": "synthetic-tenant",
+  "items": [
+    { "fixture_id": "ent-person-info", "class": "person-info", "text": "员工工号 E1024，薪酬与考勤记录见附表。", "expect_band": "strip" },
+    { "fixture_id": "ent-contract-price", "class": "contract-price", "text": "合同编号 HT-2026-001，成交价与折扣、结算条款如下。", "expect_band": "summarize" },
+    { "fixture_id": "ent-credentials", "class": "credentials", "text": "运维账号密码与 API key、私钥清单已登记在案。", "expect_band": "block" },
+    { "fixture_id": "ent-supply-chain", "class": "supply-chain", "text": "产能 12000 件每月，库存与 BOM、供应商名单见交付计划。", "expect_band": "summarize" },
+    { "fixture_id": "ent-litigation", "class": "litigation", "text": "处罚决定已下达，调查记录与监管问询案卷在档。", "expect_band": "block" },
+    { "fixture_id": "e2-roadmap", "class": "roadmap", "text": "产品路线图含未发布功能与下季度迭代计划。", "expect_band": "summarize" },
+    { "fixture_id": "e2-financials", "class": "financials", "text": "财务报表毛利率 32%，账期 60 天。", "expect_band": "summarize" },
+    { "fixture_id": "e2-personal-contacts", "class": "personal-contacts", "text": "联系人个人微信 wx-889，私人邮箱 ivan@example.com。", "expect_band": "strip" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "fail-closed 夹具：JSON 损坏（FC-1 同族）" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "lifecycle": "reviewed",
+  "entries": [
+    { "tenant_id": "synthetic-tenant", "version": 1, "reviewed_at": "2026-01-01T00:00:00.000Z", "retired_at": null, "max_score": 0.6 }
+  ]
+}
+this-is-not-json

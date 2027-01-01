@@ -1,0 +1,34 @@
+{
+  "name": "sofagent-s1a",
+  "version": "1.0.0",
+  "description": "Task ledger and gate skeleton for silicon employees / 硅基员工任务账本与门控骨架",
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": {
+    "s1a": "./bin/s1a.js"
+  },
+  "main": "src/migrate.js",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README_CN.md",
+    "sofagent.png",
+    "AGENTS.md",
+    "LICENSE",
+    "PATENTS",
+    "SECURITY.md",
+    "changelog/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "migrate": "node bin/s1a.js migrate",
+    "doctor": "node bin/s1a.js doctor",
+    "check:version": "node bin/s1a.js --version",
+    "test": "export S1A_HOME=\"$(node bin/s1a.js seed | sed -n 's/.*home=\\([^ ]*\\).*/\\1/p')\" && test -n \"$S1A_HOME\" && export S1A_CRITERIA_DIR=\"$S1A_HOME/criteria\" && node bin/s1a.js migrate && node bin/s1a.js doctor && node bin/s1a.js replay --all && node bin/s1a.js doctor --release && FAIL=0; node bin/s1a.js test --group all; [ $? -ne 0 ] && FAIL=1; node tools/s1a-ruler.js; [ $? -ne 0 ] && FAIL=1; node tools/memory-rank.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-service.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-rewrite.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-escalation.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-escalation-concurrency.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-escalation-service.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-inbound.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-thirdparty.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-quota-ledger.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-quota-ledger-broken.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-quota-ledger-lock.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-thirdparty-ledger.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-rewrite-standin.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-audit.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-gate-seal-serve.test.js; [ $? -ne 0 ] && FAIL=1; node tools/rp17-site-evidence.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-signals.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-remote-signals.test.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-wiring-scan.js; [ $? -ne 0 ] && FAIL=1; node tools/egress-wiring-scan.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-state-context.test.js; [ $? -ne 0 ] && FAIL=1; node tools/auto-draft.test.js; [ $? -ne 0 ] && FAIL=1; node tools/decider-loopback.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-loader-current.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-stub-map-gate.test.js; [ $? -ne 0 ] && FAIL=1; node tools/gate-preview.test.js; [ $? -ne 0 ] && FAIL=1; node tools/plugin-client-fallback.test.js; [ $? -ne 0 ] && FAIL=1; node tools/workshop-autodraft-band.test.js; [ $? -ne 0 ] && FAIL=1; echo \"npm test chain done: FAIL=${FAIL}\"; [ $FAIL -eq 0 ]"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "fail-closed 夹具：对象表缺 table_version（FC-2）" },
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "signoff": null,
+  "entries": [
+    { "class": "credentials", "clue": { "type": "keyword", "words": ["密码"] }, "placeholder": "SECRET", "default_band": "block" }
+  ],
+  "archived_versions": []
+}

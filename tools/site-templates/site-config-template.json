@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "level": "site-input-template",
+    "source": "synthetic",
+    "owner": "站点所有者（待企业填实；占位路径 / 环境名不得填真实凭据）",
+    "note": "RP-17 M9 站点配置模板：objects / samples 为相对本站点目录的文件名；rolesConfig 可选；tp 段为第三方出境预留位（当前未接线，不参与校验 / 调用）。key 只写环境变量名，不填值；账本路径填绝对路径占位。"
+  },
+  "objects": "objects-template.json",
+  "samples": "samples-template.json",
+  "rolesConfig": "roles.json",
+  "hmacEnvName": "SEAL_HMAC_KEY",
+  "tp": {
+    "baseUrl": "https://<your-https-endpoint>/v1/chat/completions",
+    "model": "<provider-model-name>",
+    "apiKeyEnv": "S1A_GATE_TP_API_KEY",
+    "quotaLedgerPath": "<abs-path>/quota.json",
+    "dataProcessingTermsEnv": "S1A_GATE_TP_DATA_PROCESSING_TERMS",
+    "contractDpaIdEnv": "S1A_GATE_TP_CONTRACT_DPA_ID"
+  },
+  "signoff": null
+}

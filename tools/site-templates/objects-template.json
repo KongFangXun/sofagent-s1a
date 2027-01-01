@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "level": "site-input-template",
+    "source": "synthetic",
+    "owner": "站点所有者（待企业替换为真实敏感对象表）",
+    "note": "RP-17 M9 站点输入模板：照抄后把 clue / placeholder / default_band 替换为企业真实对象；占位文本均为虚构示例，非真实企业数据，不冒充 site-pass。schema V-1，字段口径见 INPUT-VARIABLES §2.1。",
+    "schema": "V-1 object table"
+  },
+  "table_version": 1,
+  "effective_at": "2026-12-28T00:00:00.000Z",
+  "source": "import",
+  "signoff": null,
+  "entries": [
+    {
+      "class": "id-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "ID",
+      "default_band": "strip"
+    },
+    {
+      "class": "phone-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "PHONE",
+      "default_band": "strip"
+    },
+    {
+      "class": "bank-card",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CARD",
+      "default_band": "strip"
+    },
+    {
+      "class": "email-address",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "EMAIL",
+      "default_band": "strip"
+    },
+    {
+      "class": "case-number",
+      "clue": { "type": "builtin", "detect": "five-types" },
+      "placeholder": "CASE",
+      "default_band": "strip"
+    },
+    {
+      "class": "person-info",
+      "clue": { "type": "keyword", "words": ["工号", "薪酬", "考勤", "住址", "入职日期"] },
+      "placeholder": "PII",
+      "default_band": "strip"
+    },
+    {
+      "class": "contract-price",
+      "clue": { "type": "keyword", "words": ["合同编号", "报价", "折扣", "成交价", "结算条款"] },
+      "placeholder": "CONTRACT",
+      "default_band": "summarize"
+    },
+    {
+      "class": "vendor-account",
+      "clue": { "type": "regex", "pattern": "(?:账号|账户)[:：]\\s*[A-Z0-9]{6,}", "flags": "g" },
+      "placeholder": "ACCOUNT",
+      "default_band": "strip"
+    }
+  ]
+}

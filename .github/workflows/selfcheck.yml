@@ -1,0 +1,104 @@
+# CI：本仓六步门禁 —— 装依赖验原生件 · 行为锁与硬线 · 门禁面四维量具 · 跨仓同文 sha 钉 · selftest 形状与接线 · 运行态不入库。
+# 六步各有自己的判据，任一步红即红；每步都真断言，不靠 rc 之外的语义。
+name: selfcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # 唯一依赖 better-sqlite3 是 native 模块，走 prebuilt 二进制；
+      # 装不上时退到源码编译（runner 自带 python3 / make / g++），两步都失败才算红。
+      # 装完必须验原生件真能建库查询：`npm ci` 只管 rc，「装上了」不等于「装对了」——
+      # install script 被跳过时 rc 仍 0、require 也成功，只有 new D() 才抛 bindings 缺失。
+      - name: 安装依赖（package-lock 为准）+ 原生件可用性验证
+        run: |
+          set -e
+          npm ci || npm ci --build-from-source
+          node -e 'const D=require("better-sqlite3"); const db=new D(":memory:"); const r=db.prepare("select 1 as x").get(); if(!r||r.x!==1){console.error("✗ better-sqlite3 原生件不可用"); process.exit(1);} console.log("✓ better-sqlite3 可用（建库+查询）"); db.close();'
+
+      # 兄弟仓 SEAL 前置：克隆并构建进仓内已忽略的 .seal/ 目录，供测试经 S1A_GATE_SEAL_BIN 定位。
+      - name: 供给并构建 sofagent-seal（.seal/seal-cli，已忽略）
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/KongFangXun/sofagent-seal.git .seal/seal-cli
+          npm --prefix .seal/seal-cli ci
+          npm --prefix .seal/seal-cli run build
+          test -f .seal/seal-cli/dist/cli.js
+
+      # 84 条行为锁 + trigger 形状判据。取**最后一个** total 行（npm test 链尾还有 ruler 一行 JSON），
+      # 且 fail 与 rc 都是 0；partial / not-measured 是合法读数，不钉死条数（加锁会改数，钉死即假红）。
+      - name: 行为锁与硬线（npm test，total 行 fail 必须为 0）
+        env:
+          S1A_GATE_SEAL_BIN: ${{ github.workspace }}/.seal/seal-cli/dist/cli.js
+          S1A_SEAL_CLI: ${{ github.workspace }}/.seal/seal-cli/dist/cli.js
+        run: |
+          set -e
+          npm test > /tmp/s1a-test.log 2>&1 || { cat /tmp/s1a-test.log; exit 1; }
+          tail -1 /tmp/s1a-test.log
+          node -e '
+          const fs = require("fs");
+          const lines = fs.readFileSync("/tmp/s1a-test.log", "utf8").trimEnd().split("\n");
+          const line = lines.slice().reverse().find((l) => l.startsWith("total: ")) || "";
+          if (!line.startsWith("total: ")) { console.error("✗ 找不到 total 行（最后一行：" + lines[lines.length - 1] + "）"); process.exit(1); }
+          const m = {};
+          for (const [, k, v] of line.matchAll(/(ok|partial|not-measured|fail|rc)\s*=?\s*(\d+)/g)) m[k] = Number(v);
+          for (const k of ["ok", "partial", "not-measured", "fail", "rc"]) {
+            if (!(k in m)) { console.error("✗ total 行缺字段 " + k + "：" + line); process.exit(1); }
+          }
+          console.log("读数 " + JSON.stringify(m));
+          if (m.fail !== 0) { console.error("✗ 行为锁 fail=" + m.fail); process.exit(1); }
+          if (m.rc !== 0) { console.error("✗ 行为锁 rc=" + m.rc); process.exit(1); }
+          console.log("✓ 行为锁 fail=0 · rc=0");
+          '
+
+      # 四维读数整行比对：语法门 + 接线门两门全过（2），超宽行 0、超 LOC 件 0、依赖键 1。
+      # 只比 gate_pass 会漏掉 docs_fail / loc_violation / deps 三维漂移。
+      - name: 门禁面四维量具（tools/s1a-ruler.js）
+        run: |
+          set -e
+          out=$(node tools/s1a-ruler.js)
+          echo "$out"
+          [ "$out" = '{"gate_pass":2,"docs_fail":0,"loc_violation":0,"deps":1}' ] || {
+            echo "✗ 四维读数漂移：$out"; exit 1;
+          }
+          echo "✓ 四维 2 / 0 / 0 / 1"
+
+      # 跨仓同文（家族门面 AGENTS.md §2）：本仓 §2 不可训红线须与门面逐字相同。CI 克隆不到兄弟仓，只能钉门面 §2 的 sha256；
+      #   判据相关各仓钉**同一个值**——任一仓漂移即本仓红，各仓钉值不同即有人没同批改。同批改 §2 时须同批换此值（所有者批准，判 X）。
+      #   本仓 §2 内「目录职责」子节是本仓布局说明，不进家族同文哈希；抽段在子节标题前止。
+      - name: 跨仓同文——AGENTS §2 不可训红线（钉 sha256）
+        run: |
+          sec() { awk '/^## 2\. 不可训红线/{f=1} f&&/^### 目录职责/{exit} f{print}' AGENTS.md; }
+          n=$(sec | wc -l); [ "$n" -ge 8 ] || { echo "AGENTS.md §2 红线行数异常（实得 $n，期望 ≥8）：抽段失效或节被删"; exit 1; }
+          h=$(sec | sha256sum | cut -d' ' -f1)
+          [ "$h" = "5702bb90da039c1f9dfd94f45ffd3fed3bbe97c4f5a95785451577e761715f59" ] || { echo "AGENTS.md §2 与门面不同文（sha256=${h}）：须与门面 AGENTS.md §2 逐字相同，改红线须所有者批准并同批改各仓"; exit 1; }
+          echo "跨仓同文 OK：AGENTS.md §2 sha256 与门面一致"
+
+      # selftest 清单与目录实数相等、四组锁都接进 cli/test.js、全部 .js 语法过——条数不写死，以当轮 runner 读数为准。
+      # 必红样本：三件新锁（cli-locks · terminal-locks · threshold-locks）落盘时清单未登记，selftest_shape 报「unexpected: cli-locks,…」→ 补登记后 ok。
+      - name: selftest 形状与接线（tools/s1a-runner.js）
+        run: |
+          set -e
+          out=$(node tools/s1a-runner.js) || { echo "$out"; exit 1; }
+          echo "$out"
+          for want in '"test_wiring":"ok"' '"selftest_shape":"ok"' '"syntax_fail":[]'; do
+            printf '%s' "$out" | grep -qF "$want" || { echo "✗ 缺 $want：$out"; exit 1; }
+          done
+          echo "✓ wiring ok · shape ok · syntax_fail 空"
+
+      # `npm test` 的 seed 库落在系统临时目录；仓内若仍留下任何未跟踪/已改动件即红。
+      - name: 运行态不入库（工作树必须干净）
+        run: |
+          test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+          echo "✓ 工作树干净"

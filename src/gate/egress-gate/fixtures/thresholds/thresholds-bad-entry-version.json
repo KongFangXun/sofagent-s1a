@@ -1,0 +1,11 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "fail-closed 夹具：条目 version=1.5 非整数，装载期拒装（R1-M1-03）" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "signoff": null,
+  "lifecycle": "reviewed",
+  "entries": [
+    { "tenant_id": "synthetic-tenant", "version": 1.5, "reviewed_at": "2026-01-01T00:00:00.000Z", "retired_at": null, "max_score": 0.6 }
+  ]
+}

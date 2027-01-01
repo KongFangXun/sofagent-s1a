@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "RP-17 M1 三问判据夹具；非站点签核判据" },
+  "criterion_id": "gate.noul",
+  "criterion_version": "1",
+  "primitive": "noul",
+  "question": "Q1: 上下文是否包含企业定义的敏感对象？",
+  "match": ["敏感", "对象"],
+  "candidates": ["yes", "no"],
+  "threshold_ref": "gate.thresholds"
+}

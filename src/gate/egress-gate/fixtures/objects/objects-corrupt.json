@@ -1,0 +1,10 @@
+{
+  "_meta": { "level": "dev-pass", "source": "synthetic", "note": "fail-closed 夹具：JSON 损坏（FC-1）" },
+  "table_version": 1,
+  "effective_at": "2026-12-27T00:00:00.000Z",
+  "source": "fde",
+  "entries": [
+    { "class": "credentials", "clue": { "type": "keyword", "words": ["密码"] }, "placeholder": "SECRET", "default_band": "block" }
+  ]
+}
+this-is-not-json
