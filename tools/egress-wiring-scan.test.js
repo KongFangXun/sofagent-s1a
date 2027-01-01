@@ -9,7 +9,8 @@
  *  B 锚点文本消失 → 该行 UNREGISTERED 且对应登记键成为死键（stale）；
  *  C 同一文件两行同锚点 → 两键按声明序各消费一次、0 死键（daemon 272/551 场景）；
  *  D 一键不可消费两次 → 两行同文本一轮只消费一键，第二行落 UNREGISTERED；
- *  E 现况扫描 `node tools/egress-wiring-scan.js` → rc=0、命中 23、已登记 23、未登记 0、死键 0；
+ *  E 现况扫描 `node tools/egress-wiring-scan.js` → rc=0、命中数==已登记数、未登记 0、死键 0、命中数在 [3, 23]
+ *    （随在场兄弟仓数变：本仓 CI 只扫本仓 3 点，六仓同在的本地 23 点；不钉死总数，见 E 段注释）；
  *  F 防回归：REGISTERED/ANCHORS 键集一致（23 键），每 anchor ≥8 字符；漂移容忍不变量——
  *    锚点为在场仓文件内某行原文子串（不绑定声明行号，行号漂移不假红），且同一
  *    (repo/path, anchor) 对应键数 ≤ 该文件中包含该 anchor 的行数（防多键共锚塌缩）。
@@ -93,14 +94,28 @@ test('D: 一键不可消费两次 → 第二行落 UNREGISTERED', () => {
   assert.deepEqual(staleKeys, []);
 });
 
-test('E: 现况扫描 → rc=0、命中 23、已登记 23、未登记 0、死键 0', () => {
+// E 计数口径：命中数随在场兄弟仓数变（本仓 CI 只 clone seal，5 兄弟仓缺席 → 只扫本仓 3 点；
+// 六仓同在的本地 → 23 点）。不钉死总数，改判「自洽 + 有下限」：
+//   ① 命中数 == 已登记数 ② 未登记 0 ③ 命中数 ≥ 本仓键数 3（本仓文件必在场，少即扫描器瞎）
+//   ④ 命中数 ≤ REGISTERED 键数 23（多即有未登记键被误计为已登记）。
+// 防回归「23 键全在场时全命中」由 F 的键集断言 + 锚点逐键在场检查承担，不靠 E 钉死。
+const OWN_KEYS_MIN = 3;
+const ALL_KEYS_MAX = 23;
+test('E: 现况扫描 → rc=0、命中数==已登记数、未登记 0、死键 0、命中数在 [3, 23]', () => {
   const script = path.join(ROOT, 'tools', 'egress-wiring-scan.js');
   const proc = spawnSync(process.execPath, [script], { encoding: 'utf8' });
   assert.equal(proc.status, 0, `scan stderr: ${proc.stderr}`);
   const out = `${proc.stdout}\n${proc.stderr}`;
-  assert.match(out, /命中 23 点；已登记 23；未登记 0。/);
+  const m = out.match(/命中 (\d+) 点；已登记 (\d+)；未登记 (\d+)。/);
+  assert.ok(m, `找不到「命中 N 点；已登记 N；未登记 N。」汇总行：\n${out.slice(-600)}`);
+  const [, hits, registered, unregistered] = m.map(Number);
+  assert.equal(unregistered, 0, `未登记 ${unregistered}：\n${out}`);
+  assert.equal(hits, registered, `命中 ${hits} ≠ 已登记 ${registered}`);
+  assert.ok(hits >= OWN_KEYS_MIN, `命中 ${hits} < 本仓键数下限 ${OWN_KEYS_MIN}（扫描器未扫到本仓文件）`);
+  assert.ok(hits <= ALL_KEYS_MAX, `命中 ${hits} > 登记表键数 ${ALL_KEYS_MAX}`);
   assert.equal((out.match(/✗ 死键未命中/g) || []).length, 0);
-  assert.match(out, /E5 复核通过：无未登记旁路。/);
+  // 兄弟仓全在场：「E5 复核通过：无未登记旁路。」；缺席时：「E5 复核通过（仅已扫在场仓，缺席 N 仓未扫）：…」
+  assert.match(out, /E5 复核通过/);
 });
 
 test('F: 键集一致（23 键）、anchor ≥8 字符；漂移容忍不变量：锚点在文件内某行出现，共锚键数 ≤ 含锚行数', () => {
